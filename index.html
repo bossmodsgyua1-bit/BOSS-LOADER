@@ -3,206 +3,280 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOSS CRACKING TOOL</title>
+<title>CORE CRACKING TOOL</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=JetBrains+Mono:wght@400;500&display=swap');
 
-body {
-  background: #0b0616;
-  color: #eaeaff;
-  font-family: Poppins, sans-serif;
-  padding: 60px 16px;
-  text-align: center;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* Header */
-h1 {
-  font-size: 26px;
-  letter-spacing: 1.5px;
-  margin-bottom: 6px;
+body {
+  /* New Color Palette: Dark Slate & Frost */
+  background: #0d1117;
+  color: #c9d1d9;
+  font-family: 'JetBrains Mono', monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 30px 15px;
+}
+
+/* --- NEW FONT & ALIGNMENT --- */
+.header-box {
+  text-align: center;
+  margin-bottom: 40px;
+  border-bottom: 2px solid #30363d;
+  padding-bottom: 10px;
+}
+
+.title {
+  font-family: 'Syncopate', sans-serif;
+  font-size: clamp(1.5rem, 8vw, 3rem);
+  color: #f0f6fc;
+  letter-spacing: 8px;
+  text-transform: uppercase;
 }
 
 .subtitle {
-  font-size: 13px;
-  opacity: 0.7;
-  margin-bottom: 36px;
+  font-size: 10px;
+  color: #f85149; /* Lava Orange */
+  letter-spacing: 4px;
+  margin-top: 5px;
 }
 
-/* Panel */
-.panel {
-  max-width: 1000px;
-  margin: auto;
-  background: #120a24;
-  padding: 36px 22px;
-  border-radius: 16px;
-  border: 1px solid #2a1f44;
+/* --- MAIN INTERFACE --- */
+.container {
+  width: 100%;
+  max-width: 900px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
 }
 
-/* Inputs */
+.input-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
 input, select {
   width: 100%;
+  background: #0d1117;
+  border: 1px solid #30363d;
   padding: 14px;
-  margin: 14px 0;
-  border-radius: 10px;
-  background: #0b0616;
-  border: 1px solid #2a1f44;
-  color: #fff;
-  font-size: 14px;
+  color: #58a6ff; /* Arctic Blue */
+  font-size: 13px;
+  border-radius: 6px;
   outline: none;
+  transition: 0.2s;
 }
 
-/* Buttons */
+input:focus {
+  border-color: #58a6ff;
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1);
+}
+
+/* --- BUTTONS --- */
+.btn-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
 button {
-  width: 100%;
+  flex: 1;
   padding: 15px;
-  margin-top: 18px;
-  border-radius: 10px;
-  background: #6c4cff;
   border: none;
-  font-size: 15px;
-  font-weight: 500;
-  color: #fff;
+  border-radius: 6px;
+  font-family: 'Syncopate', sans-serif;
+  font-size: 11px;
   cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
 }
 
-button:disabled {
-  background: #333;
-  cursor: not-allowed;
+.btn-fetch {
+  background: #238636; /* Arctic Green */
+  color: #fff;
 }
 
-/* JSON Editor */
+.btn-save {
+  background: #da3633; /* Lava Red/Orange */
+  color: #fff;
+  opacity: 0.3;
+}
+
+.btn-save:not(:disabled) {
+  opacity: 1;
+  box-shadow: 0 4px 12px rgba(218, 54, 51, 0.3);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* --- EDITOR (SMALL TEXT SIZE) --- */
 textarea {
   width: 100%;
-  min-height: 520px;
-  margin-top: 26px;
-  padding: 18px;
-  border-radius: 12px;
-  border: 1px solid #2a1f44;
-  background: #0a0714;
-  color: #d6faff;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 13.5px;
-  line-height: 1.75;
-  white-space: pre;
-  tab-size: 2;
-  outline: none;
+  height: 420px;
+  background: #010409;
+  color: #7ee787; /* Soft Code Green */
+  padding: 15px;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  font-size: 11px; /* Auto-adjusting feel */
+  line-height: 1.4;
   resize: vertical;
 }
 
-/* Notices */
-.notice {
-  margin-top: 18px;
-  font-size: 14px;
+.status-bar {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #8b949e;
+  border-top: 1px solid #30363d;
+  padding-top: 10px;
 }
 
-.success { color: #4dffb3; }
-.error { color: #ff6b6b; }
-.warn { color: #ffd166; }
-
-/* Footer */
-.footer {
-  margin-top: 36px;
-  font-size: 12px;
-  opacity: 0.5;
+#status-indicator {
+  color: #f0883e;
+  font-weight: bold;
 }
 </style>
 </head>
+<body onclick="initAudio()">
 
-<body>
-
-<h1>BOSS CRACKING TOOL</h1>
-<div class="subtitle">Firebase Read / Write Controller</div>
-
-<div class="panel">
-
-  <input id="url" placeholder="Firebase Realtime Database URL">
-  <input id="key" placeholder="Node / Key Name">
-
-  <select id="mode" onchange="changeMode()">
-    <option value="read">READ MODE (Safe)</option>
-    <option value="write">WRITE MODE (Danger)</option>
-  </select>
-
-  <button onclick="fetchData()">Fetch Data</button>
-  <button id="saveBtn" onclick="confirmSave()" disabled>Save Changes</button>
-
-  <textarea id="editor" readonly placeholder="JSON data will appear here..."></textarea>
-
-  <div id="notice" class="notice"></div>
+<div class="header-box">
+  <h1 class="title">BOSS_CRACK</h1>
+  <div class="subtitle">REIMAGINED_V5.0</div>
 </div>
 
-<div class="footer">
-  Use responsibly • Live Firebase overwrite enabled
+<div class="container">
+  <div class="input-row">
+    <input id="url" placeholder="DB_ENDPOINT_URL" oninput="playTap()">
+    <input id="key" placeholder="TARGET_NODE_PATH" oninput="playTap()">
+  </div>
+
+  <div class="input-row">
+    <select id="mode" onchange="toggleMode(); playTap()">
+      <option value="read">MODE: ARCTIC_READ (SAFE)</option>
+      <option value="write">MODE: LAVA_OVERWRITE (DANGER)</option>
+    </select>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-fetch" onclick="fetchData(); playTap()">FETCH DATA</button>
+    <button id="saveBtn" class="btn-save" onclick="confirmSave(); playTap()" disabled>PUSH CHANGES</button>
+  </div>
+
+  <textarea id="editor" readonly placeholder="// Waiting for uplink..."></textarea>
+
+  <div class="status-bar">
+    <span>SOUND: ACTIVE</span>
+    <span id="status-indicator">STATUS: COLD_STANDBY</span>
+    <span>V.5.0</span>
+  </div>
 </div>
 
 <script>
-let currentPath = "";
+// --- ADVANCED AUDIO ---
+let audioCtx = null;
 
-function showNotice(msg, type) {
-  const n = document.getElementById("notice");
-  n.className = "notice " + type;
-  n.textContent = msg;
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
 }
 
-function changeMode() {
+function playTap() {
+  if (!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.1);
+  
+  gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+  
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.1);
+}
+
+// --- LOGIC ---
+let currentPath = "";
+
+function toggleMode() {
   const mode = document.getElementById("mode").value;
   const editor = document.getElementById("editor");
   const saveBtn = document.getElementById("saveBtn");
+  const status = document.getElementById("status-indicator");
 
   if (mode === "write") {
     editor.removeAttribute("readonly");
     saveBtn.disabled = false;
-    showNotice("Write mode enabled. Be careful.", "warn");
+    status.textContent = "STATUS: LAVA_ACTIVE";
+    status.style.color = "#f85149";
   } else {
     editor.setAttribute("readonly", true);
     saveBtn.disabled = true;
-    showNotice("Read-only mode active.", "success");
+    status.textContent = "STATUS: COLD_STANDBY";
+    status.style.color = "#f0883e";
   }
 }
 
 async function fetchData() {
-  const url = document.getElementById("url").value.trim();
-  const key = document.getElementById("key").value.trim();
+  let url = document.getElementById("url").value.trim();
+  let key = document.getElementById("key").value.trim();
+  const status = document.getElementById("status-indicator");
 
-  if (!url || !key) {
-    showNotice("URL and Key required", "error");
-    return;
-  }
-
+  if (!url || !key) return;
+  if (url.endsWith('/')) url = url.slice(0, -1);
   currentPath = `${url}/${key}.json`;
 
   try {
+    status.textContent = "STATUS: SYNCING...";
     const res = await fetch(currentPath);
     const data = await res.json();
-    document.getElementById("editor").value =
-      JSON.stringify(data, null, 2);
-    showNotice("Data fetched successfully", "success");
+    document.getElementById("editor").value = JSON.stringify(data, null, 2);
+    status.textContent = "STATUS: SYNCED";
   } catch {
-    showNotice("Failed to fetch data", "error");
+    status.textContent = "STATUS: ERROR";
   }
 }
 
 function confirmSave() {
-  if (confirm("This will overwrite LIVE Firebase data.\nPress OK to continue.")) {
-    saveData();
-  }
+  if (confirm("Push changes to Live Database?")) saveData();
 }
 
 async function saveData() {
+  const status = document.getElementById("status-indicator");
   try {
-    const parsed = JSON.parse(document.getElementById("editor").value);
-
+    const content = document.getElementById("editor").value;
+    const parsed = JSON.parse(content);
     const res = await fetch(currentPath, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(parsed)
     });
-
     if (!res.ok) throw new Error();
-    showNotice("Data saved successfully", "success");
+    status.textContent = "STATUS: OVERWRITTEN";
   } catch {
-    showNotice("Invalid JSON or permission denied", "error");
+    status.textContent = "STATUS: SAVE_FAILED";
   }
 }
 </script>
